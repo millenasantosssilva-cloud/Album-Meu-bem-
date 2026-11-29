@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a33">
+<title>Para Laura — Um álbum especial</title>
+<style>
+:root{--bg:#06152b;--panel:#0c2341;--ink:#eef5ff;--muted:#a9bdd7;--line:#254365;--accent:#9fc7f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#17385d 0,#091c35 42%,#040d1b 100%);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+header{text-align:center;padding:58px 20px 34px}
+.eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,7vw,62px);font-weight:400;margin:14px 0 10px;letter-spacing:.02em}
+header p{color:var(--muted);font:14px/1.7 system-ui,sans-serif;max-width:520px;margin:0 auto}
+.rule{width:74px;height:1px;background:var(--accent);margin:26px auto 0;opacity:.7}
+main{width:min(100% - 28px,920px);margin:0 auto 70px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;align-items:start}
+.page{margin:0;padding:10px;background:linear-gradient(145deg,#102b4c,#081a31);border:1px solid var(--line);border-radius:13px;box-shadow:0 18px 48px #0005;overflow:hidden}
+.page img{display:block;width:100%;height:auto;border-radius:6px;cursor:zoom-in}
+figcaption{text-align:center;padding:9px 0 1px;color:#91aac7;font:11px system-ui,sans-serif;letter-spacing:.18em}
+footer{text-align:center;padding:24px 18px 48px;color:#91aac7;font:12px/1.7 system-ui,sans-serif}
+#viewer{position:fixed;inset:0;background:#020914ed;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+#viewer.open{display:flex}
+#viewer img{max-width:100%;max-height:92vh;object-fit:contain;box-shadow:0 12px 60px #0009}
+#close{position:absolute;top:14px;right:18px;border:1px solid #7893b3;background:#0c2341;color:white;border-radius:50%;width:42px;height:42px;font-size:22px}
+@media(max-width:600px){header{padding-top:42px}.gallery{gap:16px}.page{padding:7px}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Um carinho em forma de lembrança</div>
+<h1>Para Laura</h1>
+<p>Uma coleção de momentos, palavras e lembranças especiais.</p>
+<div class="rule"></div>
+</header>
+<main><section class="gallery" aria-label="Páginas do álbum"><figure class="page"><img src="fotos/pagina-01.jpg" alt="Página 1 do álbum" loading="eager"><figcaption>01</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-02.jpg" alt="Página 2 do álbum" loading="eager"><figcaption>02</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-03.jpg" alt="Página 3 do álbum" loading="lazy"><figcaption>03</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-04.jpg" alt="Página 4 do álbum" loading="lazy"><figcaption>04</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-05.jpg" alt="Página 5 do álbum" loading="lazy"><figcaption>05</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-06.jpg" alt="Página 6 do álbum" loading="lazy"><figcaption>06</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-07.jpg" alt="Página 7 do álbum" loading="lazy"><figcaption>07</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-08.jpg" alt="Página 8 do álbum" loading="lazy"><figcaption>08</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-09.jpg" alt="Página 9 do álbum" loading="lazy"><figcaption>09</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-10.jpg" alt="Página 10 do álbum" loading="lazy"><figcaption>10</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-11.jpg" alt="Página 11 do álbum" loading="lazy"><figcaption>11</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-12.jpg" alt="Página 12 do álbum" loading="lazy"><figcaption>12</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-13.jpg" alt="Página 13 do álbum" loading="lazy"><figcaption>13</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-14.jpg" alt="Página 14 do álbum" loading="lazy"><figcaption>14</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-15.jpg" alt="Página 15 do álbum" loading="lazy"><figcaption>15</figcaption></figure>
+<figure class="page"><img src="fotos/pagina-16.jpg" alt="Página 16 do álbum" loading="lazy"><figcaption>16</figcaption></figure></section></main>
+<footer>Feito com carinho, para guardar e revisitar sempre. ♡</footer>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+<button id="close" aria-label="Fechar">×</button><img id="large" alt="Página ampliada">
+</div>
+<script>
+const viewer=document.getElementById('viewer'), large=document.getElementById('large');
+document.querySelectorAll('.page img').forEach(img=>img.addEventListener('click',()=>{large.src=img.src;viewer.classList.add('open')}));
+document.getElementById('close').addEventListener('click',()=>viewer.classList.remove('open'));
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')viewer.classList.remove('open')});
+</script>
+</body></html>

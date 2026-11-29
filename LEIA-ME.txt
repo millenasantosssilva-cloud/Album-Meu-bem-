@@ -1,0 +1,13 @@
+ÁLBUM PARA LAURA — COMO PUBLICAR NO GITHUB PAGES
+
+1. Extraia o arquivo ZIP.
+2. Entre em https://github.com e crie uma conta ou faça login.
+3. Crie um repositório público chamado: album-para-laura
+4. Envie TODOS os arquivos e a pasta fotos para a raiz do repositório.
+5. Abra Settings > Pages.
+6. Em Build and deployment, escolha Deploy from a branch.
+7. Selecione a branch main e a pasta /(root), depois Save.
+8. Aguarde a publicação. O endereço aparecerá na mesma página, em GitHub Pages.
+
+O site mantém as 16 páginas do PDF na ordem original, com textos e imagens preservados.
+A hospedagem GitHub Pages é gratuita dentro dos limites de uso do serviço; não há prazo de expiração programado, mas não é armazenamento ilimitado nem uma garantia de permanência eterna.
